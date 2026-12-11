@@ -2,12 +2,12 @@
 
 Même méthode que Kuma : `systemd --user` pilote les conteneurs, ils redémarrent seuls au boot (`loginctl enable-linger`).
 
-    mkdir -p ~/.config/containers/systemd ~/.local/share/signal-bot
+    mkdir -p ~/.config/containers/systemd ~/.local/share/signal-bot ~/.config/signal-bot
     git clone git@github.com:emoubarak/signal-bot.git ~/.local/share/signal-bot/src   # la copie qui tourne
     cp deploy/local/*.container ~/.config/containers/systemd/
     cp deploy/local/signal-bot-update.* ~/.config/systemd/user/
     # les réglages : un fichier .env classique (voir .env.example), jamais dans le dépôt
-    install -m 600 /chemin/vers/bot.env signal-bot-secrets/bot.env
+    install -m 600 /chemin/vers/bot.env ~/.config/signal-bot/bot.env
     systemctl --user daemon-reload
     ~/.local/share/signal-bot/src/deploy/local/update.sh      # construit l'image
     systemctl --user enable --now signal-rest.service signal-bot.service signal-bot-update.timer
@@ -18,3 +18,15 @@ Même méthode que Kuma : `systemd --user` pilote les conteneurs, ils redémarre
 - Sauvegarde : `podman volume export signal-data > signal-data.tar` (le compte Signal lié) et `signal-bot-data`
   (la base du bot). Sans `signal-data`, il faut relier l'appareil.
 - Le minuteur applique chaque push sur `main` (voir `update.sh` : retour arrière automatique).
+
+## Migration depuis l'ancien emplacement
+
+Si `bot.env` vivait ailleurs (ancien emplacement personnel), le déplacer vers
+`~/.config/signal-bot/bot.env` sur le serveur :
+
+    mkdir -p ~/.config/signal-bot
+    install -m 600 <ancien>/bot.env ~/.config/signal-bot/bot.env
+    cp deploy/local/*.container ~/.config/containers/systemd/
+    systemctl --user daemon-reload
+    systemctl --user restart signal-bot.service
+    journalctl --user -u signal-bot-update -n 20   # vérifier que la prochaine mise à jour passe le garde-fou

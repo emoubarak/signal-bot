@@ -21,6 +21,10 @@ podman image exists localhost/signal-bot:latest || first=1
 
 log "deploy ${old:0:7} -> ${new:0:7}"
 git merge -q --ff-only origin/main || { log "fast-forward impossible"; exit 1; }
+if [ ! -r "$HOME/.config/signal-bot/bot.env" ]; then
+  log "bot.env absent de ~/.config/signal-bot, migration à faire"
+  git reset -q --hard "$old"; echo "$new" > .failed; exit 1
+fi
 podman build -q -t localhost/signal-bot:new . >/dev/null || {
   log "build failed, staying on ${old:0:7}"; git reset -q --hard "$old"; echo "$new" > .failed; exit 1; }
 podman tag localhost/signal-bot:latest localhost/signal-bot:previous 2>/dev/null
