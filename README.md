@@ -1,18 +1,26 @@
-# LLM Bot
+<div align="center">
 
-<p align="center"><img src="docs/banner.svg" alt="LLM Bot: call it by name in your Signal group, deploy notes on WhatsApp, no commands to learn" width="640"></p>
+# llm-bot
 
-[![tests](https://github.com/emoubarak/llm-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/llm-bot/actions/workflows/tests.yml)
+**Self-hosted AI assistant for Signal groups (chat summaries, voice transcription, image gen/edit, web search, reminders) + WhatsApp deploy notifications.**
 
-**Give your Signal group an assistant you call by name and post your deploy notes to WhatsApp, running on the model you choose, local or hosted.**
+[![Tests](https://github.com/emoubarak/llm-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/llm-bot/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3a9bff)
+![Engine](https://img.shields.io/badge/engine-OpenAI%20compatible%20%2F%20local-7c5cff)
 
-- Catches you up: summarizes the chat, explains a message, transcribes voice notes, searches the whole history.
-- Does things: makes or edits images, searches the web, sets reminders, files GitHub issues in project groups.
-- Any OpenAI-compatible endpoint; chat, images and voice notes each have their own, and none is chosen for you.
+<p>
+  <a href="#install">Quick Start</a>
+</p>
 
-For people who run Signal groups, and teams that want their deploy notes where they talk on WhatsApp. On WhatsApp
-the bot only posts: it never reads those chats and answers nothing there (see Scope below). There are no commands to
-learn: the model reads the conversation, decides what to do and calls its tools.
+</div>
+
+---
+
+- **Zero commands to memorize:** mention the bot by name in Signal; it decides when to summarize the thread, transcribe voice notes, search history, or look up the web.
+- **Action tools built in:** generate/edit images, set group reminders, and open GitHub issues from project chats.
+- **Model agnostic:** plug in any OpenAI-compatible or local endpoint separately for chat, images, and transcription.
+- **One-way WhatsApp deploy notes:** posts release summaries to your team WhatsApp group without reading or replying to chats.
 
 ## Install
 
